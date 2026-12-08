@@ -91,3 +91,5 @@ nav { display: flex; justify-content: space-between; align-items: center; gap: 8
 .tabs .active { background: var(--accent); border-color: var(--accent); color: #fff; }
 table { width: 100%; border-collapse: collapse; font-size: .95rem; }
 th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.palette .ok { background: color-mix(in srgb, var(--ok) 22%, var(--card)); border-color: var(--ok); }
+.palette .bad { background: color-mix(in srgb, var(--bad) 22%, var(--card)); border-color: var(--bad); }
