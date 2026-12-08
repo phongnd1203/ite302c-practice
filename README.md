@@ -2,7 +2,7 @@
 
 Web luyện thi tĩnh (Vite, JS thuần). Đề được bundle sẵn vào web; tiến độ, lịch sử thi và đề tự thêm lưu trong `localStorage` của trình duyệt.
 
-- **Ôn tập**: làm từng câu, xem đáp án ngay; lọc câu làm sai / chưa làm / đánh dấu ★; xem toàn bộ đáp án có tìm kiếm.
+- **Ôn tập**: giao diện giống thi thử (bảng câu hỏi, câu trước/sau) kèm nút **Kiểm tra** để xem đáp án từng câu; lọc câu làm sai / chưa làm / đánh dấu ★; xem toàn bộ đáp án có tìm kiếm.
 - **Thi thử**: chọn số câu & thời gian, trộn câu và đáp án, bảng câu hỏi, gắn cờ, tự nộp khi hết giờ, tải lại trang vẫn làm tiếp; xem lại kết quả và lịch sử.
 - Phím tắt: `1–9` chọn đáp án, `Enter` kiểm tra / câu tiếp (ôn tập), `← →` chuyển câu (thi thử).
 

@@ -32,7 +32,7 @@ function record(examId, marks) { // marks: [questionId, correct][]
 const app = document.getElementById('app');
 let view = 'home';
 let exam = null;                    // exam currently opened
-let practice = null;                // { qs, i, picked, right, wrongs }
+let practice = null;                // { qs, cur, answers, checked, done }
 let mock = load('session', null);   // in-progress mock exam, survives reloads
 let result = null;                  // history entry being shown
 let resFilter = 'all';
@@ -158,29 +158,54 @@ function examView() {
     </section>`;
 }
 
+// Shared exam-style layout (top bar, question, prev/next, question palette) for practice and mock.
+function sessionHTML({ s, bar, label, star, reveal = false, after = '', middle, cellClass, hint }) {
+  const q = s.qs[s.cur], last = s.qs.length - 1;
+  return `
+    <div class="mockbar">${bar}</div>
+    <div class="mock">
+      <div>
+        ${questionHTML(q, { star, label })}
+        ${optionsHTML(q, { picked: s.answers[s.cur], reveal })}
+        ${after}
+        <div class="controls">
+          <button data-act="q-go" data-i="${s.cur - 1}" ${s.cur === 0 ? 'disabled' : ''}>← Câu trước</button>
+          ${middle}
+          <button data-act="q-go" data-i="${s.cur + 1}" ${s.cur === last ? 'disabled' : ''}>Câu sau →</button>
+        </div>
+        <p class="muted hint">Phím tắt: 1–${q.options.length} chọn đáp án · ${hint}</p>
+      </div>
+      <aside class="palette" aria-label="Danh sách câu">${s.qs.map((_, k) => `<button data-act="q-go" data-i="${k}"
+        class="${k === s.cur ? 'cur' : ''} ${cellClass(k)}" aria-label="Câu ${k + 1}">${k + 1}</button>`).join('')}</aside>
+    </div>`;
+}
+
 function practiceView() {
   const p = practice;
-  if (p.i >= p.qs.length) {
+  const nOk = p.checked.filter(c => c === true).length, nBad = p.checked.filter(c => c === false).length;
+  if (p.done) {
     return `
-      <h1>Hoàn thành lượt ôn tập 🎉</h1>
-      <p class="score"><span class="big">${p.right}/${p.qs.length}</span> câu đúng</p>
+      <h1>Kết thúc lượt ôn tập</h1>
+      <p class="score"><span class="big">${nOk}/${nOk + nBad}</span> câu đúng (đã kiểm tra ${nOk + nBad}/${p.qs.length} câu)</p>
       <div class="controls">
-        ${p.wrongs.length ? `<button class="primary" data-act="p-wrongs">Ôn lại ${p.wrongs.length} câu sai</button>` : ''}
+        ${nBad ? `<button class="primary" data-act="p-wrongs">Ôn lại ${nBad} câu sai</button>` : ''}
+        ${nOk + nBad < p.qs.length ? '<button data-act="p-resume">Ôn tiếp</button>' : ''}
         <button data-act="back">Về trang đề</button>
       </div>`;
   }
-  const q = p.qs[p.i], done = p.picked !== null, ok = done && isCorrect(p.picked, q.answer);
-  return `
-    <nav><button class="link" data-act="back">← Thoát ôn tập</button>
-      <span class="muted">Câu ${p.i + 1}/${p.qs.length} · Đúng ${p.right}</span></nav>
-    <div class="bar"><div style="width:${pct(p.i, p.qs.length)}%"></div></div>
-    ${questionHTML(q, { star: !!stats()[q.id]?.star })}
-    ${optionsHTML(q, { picked: p.picked ?? [], reveal: done })}
-    ${done ? `<p class="msg ${ok ? 'ok' : 'bad'}" role="status">${ok ? '✓ Chính xác!' : `✗ Chưa đúng. Đáp án: ${shown(q, q.answer)}`}</p>` : ''}
-    <div class="controls">
-      ${done ? '<button class="primary" data-act="p-next">Câu tiếp →</button>' : '<button class="primary" data-act="p-check">Kiểm tra</button>'}
-    </div>
-    <p class="muted hint">Phím tắt: 1–${q.options.length} chọn đáp án · Enter kiểm tra / sang câu tiếp</p>`;
+  const q = p.qs[p.cur], res = p.checked[p.cur];
+  return sessionHTML({
+    s: p,
+    bar: `<span class="muted"><span class="ok">✓ ${nOk}</span> · <span class="bad">✗ ${nBad}</span> · Đã kiểm tra ${nOk + nBad}/${p.qs.length}</span>
+      <button class="primary" data-act="p-end">Kết thúc</button>`,
+    label: `Câu ${p.cur + 1}/${p.qs.length}`,
+    star: !!stats()[q.id]?.star,
+    reveal: res !== null,
+    after: res === null ? '' : `<p class="msg ${res ? 'ok' : 'bad'}" role="status">${res ? '✓ Chính xác!' : `✗ Chưa đúng. Đáp án: ${shown(q, q.answer)}`}</p>`,
+    middle: `<button class="primary" data-act="p-check" ${res === null ? '' : 'disabled'}>Kiểm tra</button>`,
+    cellClass: k => (p.checked[k] === true ? 'ok' : p.checked[k] === false ? 'bad' : p.answers[k].length ? 'done' : ''),
+    hint: 'Enter kiểm tra / sang câu sau · ← → chuyển câu',
+  });
 }
 
 function browseView() {
@@ -203,28 +228,17 @@ function browseList() {
 }
 
 function mockView() {
-  const m = mock, q = m.qs[m.cur], flagged = m.flags.includes(m.cur);
-  return `
-    <div class="mockbar">
-      <span class="timer" id="timer" aria-label="Thời gian còn lại">${fmt(remaining())}</span>
+  const m = mock, flagged = m.flags.includes(m.cur);
+  return sessionHTML({
+    s: m,
+    bar: `<span class="timer" id="timer" aria-label="Thời gian còn lại">${fmt(remaining())}</span>
       <span class="muted" id="answered">Đã làm ${m.answers.filter(a => a.length).length}/${m.qs.length}</span>
-      <button class="primary" data-act="m-submit">Nộp bài</button>
-    </div>
-    <div class="mock">
-      <div>
-        ${questionHTML(q, { label: `Câu ${m.cur + 1}/${m.qs.length}${flagged ? ' · 🚩 đã gắn cờ' : ''}` })}
-        ${optionsHTML(q, { picked: m.answers[m.cur] })}
-        <div class="controls">
-          <button data-act="m-go" data-i="${m.cur - 1}" ${m.cur === 0 ? 'disabled' : ''}>← Câu trước</button>
-          <button data-act="m-flag">${flagged ? 'Bỏ cờ' : '🚩 Gắn cờ'}</button>
-          <button data-act="m-go" data-i="${m.cur + 1}" ${m.cur === m.qs.length - 1 ? 'disabled' : ''}>Câu sau →</button>
-        </div>
-        <p class="muted hint">Phím tắt: 1–${q.options.length} chọn đáp án · ← → chuyển câu</p>
-      </div>
-      <aside class="palette" aria-label="Danh sách câu">${m.qs.map((_, k) => `<button data-act="m-go" data-i="${k}"
-        class="${k === m.cur ? 'cur' : ''} ${m.answers[k].length ? 'done' : ''} ${m.flags.includes(k) ? 'flag' : ''}"
-        aria-label="Câu ${k + 1}">${k + 1}</button>`).join('')}</aside>
-    </div>`;
+      <button class="primary" data-act="m-submit">Nộp bài</button>`,
+    label: `Câu ${m.cur + 1}/${m.qs.length}${flagged ? ' · 🚩 đã gắn cờ' : ''}`,
+    middle: `<button data-act="m-flag">${flagged ? 'Bỏ cờ' : '🚩 Gắn cờ'}</button>`,
+    cellClass: k => `${m.answers[k].length ? 'done' : ''} ${m.flags.includes(k) ? 'flag' : ''}`,
+    hint: '← → chuyển câu',
+  });
 }
 
 function resultView() {
@@ -256,10 +270,9 @@ function resultView() {
 // ---------- actions ----------
 function startPractice(qs) {
   const mix = load('shuffle', true);
-  practice = {
-    qs: (mix ? shuffle(qs) : qs).map(q => ({ ...q, options: mix ? shuffle(q.options) : q.options })),
-    i: 0, picked: null, right: 0, wrongs: [],
-  };
+  const list = (mix ? shuffle(qs) : qs).map(q => ({ ...q, options: mix ? shuffle(q.options) : q.options }));
+  // checked[k]: null = chưa kiểm tra, true/false = kết quả khi bấm Kiểm tra.
+  practice = { qs: list, cur: 0, answers: list.map(() => []), checked: list.map(() => null), done: false };
   go('practice');
 }
 
@@ -342,16 +355,27 @@ const actions = {
 
   practice: d => startPractice(groups()[d.filter]),
   'p-check': () => {
-    const p = practice, q = p.qs[p.i], a = picked();
-    if (!a.length) return;
-    p.picked = a;
-    const ok = isCorrect(a, q.answer);
-    if (ok) p.right++; else p.wrongs.push(q);
-    record(exam.id, [[q.id, ok]]);
+    const p = practice, q = p.qs[p.cur], a = p.answers[p.cur];
+    if (!a.length || p.checked[p.cur] !== null) return;
+    p.checked[p.cur] = isCorrect(a, q.answer);
+    record(exam.id, [[q.id, p.checked[p.cur]]]);
     render();
   },
-  'p-next': () => { practice.i++; practice.picked = null; go('practice'); },
-  'p-wrongs': () => startPractice(practice.wrongs),
+  'p-end': () => {
+    if (practice.checked.every(c => c === null)) return go('exam');
+    practice.done = true;
+    go('practice');
+  },
+  'p-resume': () => { practice.done = false; go('practice'); },
+  'p-wrongs': () => startPractice(practice.qs.filter((q, k) => practice.checked[k] === false)),
+  // Question navigation shared by practice and mock.
+  'q-go': d => {
+    const s = view === 'mock' ? mock : practice, i = Number(d.i);
+    if (i < 0 || i >= s.qs.length) return;
+    s.cur = i;
+    if (view === 'mock') save('session', mock);
+    render();
+  },
 
   'mock-start': () => {
     const n = exam.questions.length;
@@ -361,13 +385,6 @@ const actions = {
   },
   'm-resume': () => { exam = findExam(mock.examId) ?? exam; go('mock'); },
   'm-discard': () => { if (confirm('Huỷ bài thi đang làm dở?')) { mock = null; drop('session'); render(); } },
-  'm-go': d => {
-    const i = Number(d.i);
-    if (i < 0 || i >= mock.qs.length) return;
-    mock.cur = i;
-    save('session', mock);
-    render();
-  },
   'm-flag': () => {
     const f = mock.flags, i = f.indexOf(mock.cur);
     i >= 0 ? f.splice(i, 1) : f.push(mock.cur);
@@ -404,12 +421,15 @@ app.addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'import') importFile(t.files[0]);
   else if (t.id === 'shuffle') save('shuffle', t.checked);
-  else if (t.name === 'a' && view === 'mock') {
+  else if (t.name === 'a' && (view === 'mock' || view === 'practice')) {
     // Update in place (no re-render) so keyboard focus on the options is kept.
-    mock.answers[mock.cur] = picked();
-    save('session', mock);
-    app.querySelector(`.palette [data-i="${mock.cur}"]`).classList.toggle('done', mock.answers[mock.cur].length > 0);
-    document.getElementById('answered').textContent = `Đã làm ${mock.answers.filter(a => a.length).length}/${mock.qs.length}`;
+    const s = view === 'mock' ? mock : practice;
+    s.answers[s.cur] = picked();
+    app.querySelector(`.palette [data-i="${s.cur}"]`).classList.toggle('done', s.answers[s.cur].length > 0);
+    if (view === 'mock') {
+      save('session', mock);
+      document.getElementById('answered').textContent = `Đã làm ${mock.answers.filter(a => a.length).length}/${mock.qs.length}`;
+    }
   }
 });
 
@@ -428,11 +448,14 @@ document.addEventListener('keydown', e => {
   if (n >= 0) {
     const input = app.querySelectorAll('input[name=a]')[n];
     if (input && !input.disabled) input.click();
-  } else if (e.key === 'Enter' && view === 'practice' && !e.target.closest('button') && practice.i < practice.qs.length) {
+  } else if (e.key === 'Enter' && view === 'practice' && !e.target.closest('button') && !practice.done) {
     e.preventDefault();
-    actions[practice.picked ? 'p-next' : 'p-check']();
-  } else if (view === 'mock' && !e.target.matches('input') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
-    actions['m-go']({ i: mock.cur + (e.key === 'ArrowRight' ? 1 : -1) });
+    if (practice.checked[practice.cur] === null) actions['p-check']();
+    else actions['q-go']({ i: practice.cur + 1 });
+  } else if (!e.target.matches('input') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+    const s = view === 'mock' ? mock : practice;
+    if (view === 'practice' && practice.done) return;
+    actions['q-go']({ i: s.cur + (e.key === 'ArrowRight' ? 1 : -1) });
   }
 });
 
