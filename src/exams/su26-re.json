@@ -1,0 +1,1512 @@
+{
+  "id": "su26-re",
+  "title": "ITE302c – FE SU26 RE",
+  "questions": [
+    {
+      "id": 1,
+      "text": "Which of the following are fundamental risk management tasks? (Select two.)",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mitigation"
+        },
+        {
+          "key": "B",
+          "text": "Authentication"
+        },
+        {
+          "key": "C",
+          "text": "Compliance"
+        },
+        {
+          "key": "D",
+          "text": "Identification"
+        }
+      ],
+      "answer": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": 2,
+      "text": "What does \"privacy by design\" mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Privacy features added after development"
+        },
+        {
+          "key": "B",
+          "text": "Privacy considerations integrated from the start"
+        },
+        {
+          "key": "C",
+          "text": "Privacy only for premium users"
+        },
+        {
+          "key": "D",
+          "text": "Privacy through legal compliance only"
+        }
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": 3,
+      "text": "What should be included in an effective AI risk mitigation plan?",
+      "options": [
+        {
+          "key": "A",
+          "text": "User awareness and system testing"
+        },
+        {
+          "key": "B",
+          "text": "Full data exposure"
+        },
+        {
+          "key": "C",
+          "text": "Elimination of all transparency"
+        },
+        {
+          "key": "D",
+          "text": "Focus only on legal review"
+        }
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": 4,
+      "text": "What are the limitations of training and testing an AI model in a specific context?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Models may perform poorly when applied to different contexts"
+        },
+        {
+          "key": "B",
+          "text": "Models require less computational power in limited contexts"
+        },
+        {
+          "key": "C",
+          "text": "Models reduce training data requirements when context is specified"
+        },
+        {
+          "key": "D",
+          "text": "Models automatically improve when tested in the same context"
+        }
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": 5,
+      "text": "You have a dataset of customers that includes each customer's gender, location, and other personal attributes. The label you are trying to predict is how much sales revenue each customer is likely to generate for the business based on these attributes. What type of machine learning outcome is this problem suited for?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dimensionality reduction"
+        },
+        {
+          "key": "B",
+          "text": "Regression"
+        },
+        {
+          "key": "C",
+          "text": "Classification"
+        },
+        {
+          "key": "D",
+          "text": "Clustering"
+        }
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": 6,
+      "text": "In which of the following could STRIDE or VAST classifications be applied?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Black box mitigation methods"
+        },
+        {
+          "key": "B",
+          "text": "Network optimization tools"
+        },
+        {
+          "key": "C",
+          "text": "Bias mitigation techniques"
+        },
+        {
+          "key": "D",
+          "text": "Threat modeling or analysis tools"
+        }
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": 7,
+      "text": "K-anonymity in a dataset is achieved when each individual cannot be",
+      "options": [
+        {
+          "key": "A",
+          "text": "distinguished from at least K individuals who are also in the dataset"
+        },
+        {
+          "key": "B",
+          "text": "reidentified in K datasets"
+        },
+        {
+          "key": "C",
+          "text": "hidden from a quasi-identifier column as long as K individuals belong"
+        },
+        {
+          "key": "D",
+          "text": "harmed from datasets with K individuals belonging to the sensitive class"
+        }
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": 8,
+      "text": "What is a potential impact of a privacy breach on an organization?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Loss of customer trust and potential legal penalties"
+        },
+        {
+          "key": "B",
+          "text": "Improved public reputation and trust"
+        },
+        {
+          "key": "C",
+          "text": "Increase in data security measures"
+        },
+        {
+          "key": "D",
+          "text": "Enhanced employee morale"
+        }
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": 9,
+      "text": "Why is it important for organizations to manage privacy risks effectively?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To protect stakeholder trust and comply with legal regulations"
+        },
+        {
+          "key": "B",
+          "text": "To decrease the cost of cybersecurity measures"
+        },
+        {
+          "key": "C",
+          "text": "To outsource data handling to third parties"
+        },
+        {
+          "key": "D",
+          "text": "To reduce employee training on data protection"
+        }
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": 10,
+      "text": "Plausible deniability refers to the ability of the individual to",
+      "options": [
+        {
+          "key": "A",
+          "text": "express their participation in a study"
+        },
+        {
+          "key": "B",
+          "text": "remove themselves from a machine learning dataset"
+        },
+        {
+          "key": "C",
+          "text": "claim their score was randomized response"
+        },
+        {
+          "key": "D",
+          "text": "doubt the results of a study"
+        }
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": 11,
+      "text": "Which of the following types of bias emerges when the same data is sampled over and over again, limiting a model's perspective?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Confirmation bias"
+        },
+        {
+          "key": "B",
+          "text": "Implicit bias"
+        },
+        {
+          "key": "C",
+          "text": "Temporal bias"
+        },
+        {
+          "key": "D",
+          "text": "Reinforcement bias"
+        }
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": 12,
+      "text": "What is one risk of ignoring ethical concerns in AI design?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reduced testing time"
+        },
+        {
+          "key": "B",
+          "text": "Improved speed of deployment"
+        },
+        {
+          "key": "C",
+          "text": "Public backlash and regulatory consequences"
+        },
+        {
+          "key": "D",
+          "text": "Higher profit margins"
+        }
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": 13,
+      "text": "Which of the following are transport encryption protocols? (select two.)",
+      "options": [
+        {
+          "key": "A",
+          "text": "SSH/TLS"
+        },
+        {
+          "key": "B",
+          "text": "SSH"
+        },
+        {
+          "key": "C",
+          "text": "FTP"
+        },
+        {
+          "key": "D",
+          "text": "HTTP"
+        }
+      ],
+      "answer": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": 14,
+      "text": "Which of the following is a technique used by the Python tool Alibi to produce a subset of features that will usually result in the same model prediction?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Local Interpretable Model-Agnostic Explanations"
+        },
+        {
+          "key": "B",
+          "text": "Shapley value"
+        },
+        {
+          "key": "C",
+          "text": "Anchor Explanations"
+        },
+        {
+          "key": "D",
+          "text": "Perturbation"
+        }
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": 15,
+      "text": "Which approach best supports ethical decision-making in fast-paced tech environments?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Slow down all processes"
+        },
+        {
+          "key": "B",
+          "text": "Establish clear ethical guidelines and rapid consultation processes"
+        },
+        {
+          "key": "C",
+          "text": "Make all decisions later"
+        },
+        {
+          "key": "D",
+          "text": "Ignore ethics during development"
+        }
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": 16,
+      "text": "How does the low likelihood of a crisis relate to its potential impact?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A crisis with low likelihood tends to have moderate impact"
+        },
+        {
+          "key": "B",
+          "text": "A crisis with low likelihood tends to have high impact"
+        },
+        {
+          "key": "C",
+          "text": "A crisis with low likelihood tends to have little to no effect on its impact"
+        },
+        {
+          "key": "D",
+          "text": "A crisis with low likelihood tends to have low impact"
+        }
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": 17,
+      "text": "What is the significance of cultural considerations in global ethics?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They can be ignored in digital contexts"
+        },
+        {
+          "key": "B",
+          "text": "They require adaptation of ethical approaches"
+        },
+        {
+          "key": "C",
+          "text": "They complicate ethical frameworks unnecessarily"
+        },
+        {
+          "key": "D",
+          "text": "They are only relevant for local businesses"
+        }
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": 18,
+      "text": "When conducting a business impact assessment (BIA), why is it important to interview or survey personnel at the ground level, not just managers and other higher-ups?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They are more likely to be candid and give forthright responses."
+        },
+        {
+          "key": "B",
+          "text": "They may have more institutional knowledge about a subject than managers"
+        },
+        {
+          "key": "C",
+          "text": "They are more likely to find the time to complete an interview or survey."
+        },
+        {
+          "key": "D",
+          "text": "They have a greater obligation to answer questions"
+        }
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": 19,
+      "text": "What is the purpose of a holding statement in crisis and media communications?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To order the business to temporarily halt certain operations"
+        },
+        {
+          "key": "B",
+          "text": "To retain the services of specific media outlets"
+        },
+        {
+          "key": "C",
+          "text": "To pre-write communications before they are needed"
+        },
+        {
+          "key": "D",
+          "text": "To prevent personnel from communicating prematurely"
+        }
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": 20,
+      "text": "Which of the following is an adequate definition of a stakeholder?",
+      "options": [
+        {
+          "key": "A",
+          "text": "All internal employees."
+        },
+        {
+          "key": "B",
+          "text": "All internal employees and external customers."
+        },
+        {
+          "key": "C",
+          "text": "All people who have an impact or are impacted by the organization."
+        },
+        {
+          "key": "D",
+          "text": "All people in the company"
+        }
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": 21,
+      "text": "What is crucial during an ethical crisis communication?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hiding the problem"
+        },
+        {
+          "key": "B",
+          "text": "Transparency and prompt response"
+        },
+        {
+          "key": "C",
+          "text": "Delaying all communications"
+        },
+        {
+          "key": "D",
+          "text": "Blaming external factors only"
+        }
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": 22,
+      "text": "To transparency and explainability, communication about data-driven technologies should be.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Clear, concise, and coherent."
+        },
+        {
+          "key": "B",
+          "text": "Complex, convincing, and contained."
+        },
+        {
+          "key": "C",
+          "text": "Caring, consistent, and creative."
+        },
+        {
+          "key": "D",
+          "text": "Long, complex and iterative."
+        }
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": 23,
+      "text": "Why is it important to maintain public trust?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Trust, once lost, is difficult to regain."
+        },
+        {
+          "key": "B",
+          "text": "Trust is required to avoid legal pitfalls"
+        },
+        {
+          "key": "C",
+          "text": "Trust can be used against the organization."
+        },
+        {
+          "key": "D",
+          "text": "Trust is the new trend of organization."
+        }
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": 24,
+      "text": "What is the purpose of a business impact assessment in the risk management process?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To evaluate the consequences of disruptions and help plan recovery strategies"
+        },
+        {
+          "key": "B",
+          "text": "To improve the technical specifications of products for better market competitiveness"
+        },
+        {
+          "key": "C",
+          "text": "To assess employee satisfaction and workplace harmony"
+        },
+        {
+          "key": "D",
+          "text": "To analyze financial growth and expansion opportunities"
+        }
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": 25,
+      "text": "In the context of open data, what is FAIR?",
+      "options": [
+        {
+          "key": "A",
+          "text": "An acronym for findable, accessible, interoperable, and reusable."
+        },
+        {
+          "key": "B",
+          "text": "An acronym for fundamental artificial intelligence research."
+        },
+        {
+          "key": "C",
+          "text": "A reference to fair competition, which makes open data possible."
+        },
+        {
+          "key": "D",
+          "text": "An acronym for finance accountability intelligence research."
+        }
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": 26,
+      "text": "At what point should ethical consideration ideally be applied to emerging technologies?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Once an ethical issue has received negative feedback in public media."
+        },
+        {
+          "key": "B",
+          "text": "Upon delivery, with appropriate warranties where necessary."
+        },
+        {
+          "key": "C",
+          "text": "During periodic reviews, with ongoing customer feedback solicited."
+        },
+        {
+          "key": "D",
+          "text": "From its inception, through maintenance, to applying foresight regarding its decommissioning."
+        }
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": 27,
+      "text": "Which of the following is a type of technology contract that establishes the goals of both parties and describes how those goals will be achieved?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Software as a Service (SaaS)"
+        },
+        {
+          "key": "B",
+          "text": "Terms of Service (TOS)"
+        },
+        {
+          "key": "C",
+          "text": "End-user license agreement (EULA)"
+        },
+        {
+          "key": "D",
+          "text": "Service-level agreement (SLA)"
+        }
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": 28,
+      "text": "A predictive model's false negative result can be defined as",
+      "options": [
+        {
+          "key": "A",
+          "text": "the predicted result was positive, and the actual result was positive"
+        },
+        {
+          "key": "B",
+          "text": "the predicted result was negative, and the actual result was negative"
+        },
+        {
+          "key": "C",
+          "text": "the predicted result was positive, and the actual result was negative"
+        },
+        {
+          "key": "D",
+          "text": "the predicted result was negative, and the actual result was positive"
+        }
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": 29,
+      "text": "Our goals for building an ethical predictive model include making sure the results are",
+      "options": [
+        {
+          "key": "A",
+          "text": "precise, explainable, predictable"
+        },
+        {
+          "key": "B",
+          "text": "accurate, precise, fair"
+        },
+        {
+          "key": "C",
+          "text": "precise, methodical, ethical"
+        },
+        {
+          "key": "D",
+          "text": "accurate, fair and explainable"
+        }
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": 30,
+      "text": "An algorithm that takes an input, tries 10 different sorting techniques, and uses the best fit on the next 100 inputs is best described as a",
+      "options": [
+        {
+          "key": "A",
+          "text": "implicit algorithm"
+        },
+        {
+          "key": "B",
+          "text": "data algorithm"
+        },
+        {
+          "key": "C",
+          "text": "learning algorithm"
+        },
+        {
+          "key": "D",
+          "text": "explicit algorithm"
+        }
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": 31,
+      "text": "For a model to clean, parse, and self-train it's own dataset while remaining impartial, the model needs",
+      "options": [
+        {
+          "key": "A",
+          "text": "more powerful computing algorithms to auto-scrub data"
+        },
+        {
+          "key": "B",
+          "text": "a list of bias and domain tests to run and adjust for"
+        },
+        {
+          "key": "C",
+          "text": "10X the amount of data"
+        },
+        {
+          "key": "D",
+          "text": "a test for recency bias"
+        }
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": 32,
+      "text": "Which of the following describe important aspects in the role of an ethical AI engineer? Select two options",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cleaning and sorting data, and auditing for bias"
+        },
+        {
+          "key": "B",
+          "text": "Building and maintaining computational hardware."
+        },
+        {
+          "key": "C",
+          "text": "Writing new equations to express intelligence"
+        },
+        {
+          "key": "D",
+          "text": "Keeping up with the latest developments and vulnerabilities"
+        }
+      ],
+      "answer": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": 33,
+      "text": "The pessimist view of general AI references a scenario in which advancement is",
+      "options": [
+        {
+          "key": "A",
+          "text": "winner take all"
+        },
+        {
+          "key": "B",
+          "text": "a potential extinction event"
+        },
+        {
+          "key": "C",
+          "text": "creating AI for all governments"
+        },
+        {
+          "key": "D",
+          "text": "impossible"
+        }
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": 34,
+      "text": "Your Vice President of Sales decides to add more sales representatives for the summer based on analyses of sales trends over the last five years. What level of information is she acting on?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Information"
+        },
+        {
+          "key": "B",
+          "text": "Knowledge"
+        },
+        {
+          "key": "C",
+          "text": "Wisdom"
+        },
+        {
+          "key": "D",
+          "text": "Data"
+        }
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": 35,
+      "text": "Which of the following describes an opt-out policy in regards to the collection of private data?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Data about that user isn't collected until that user explicitly states you are allowed to."
+        },
+        {
+          "key": "B",
+          "text": "Data about the user is always collected, regardless of the user's consent."
+        },
+        {
+          "key": "C",
+          "text": "Data about the user is automatically collected unless that user explicitly states that you should not do so."
+        },
+        {
+          "key": "D",
+          "text": "Data about the user is never collected, regardless of the user's consent."
+        }
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": 36,
+      "text": "What's the difference between a basic and learning algorithm?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A basic algorithm takes an input, while a learning algorithm takes an input and gets an output"
+        },
+        {
+          "key": "B",
+          "text": "A basic algorithm takes an input and gets an output, while a learning algorithm takes multiple inputs and gets multiple outputs"
+        },
+        {
+          "key": "C",
+          "text": "A basic algorithm takes an input, gets an output, while a learning algorithm takes multiple inputs and gets multiple outputs"
+        },
+        {
+          "key": "D",
+          "text": "An basic algorithm takes an input and gets an output, while a learning algorithm uses the output on the next input"
+        }
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": 37,
+      "text": "Which type of bias causes people to trust an automated decision-making system (ADS) over a human's decision?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Implicit bias"
+        },
+        {
+          "key": "B",
+          "text": "Automation bias"
+        },
+        {
+          "key": "C",
+          "text": "Complacency bias"
+        },
+        {
+          "key": "D",
+          "text": "Confirmation bias"
+        }
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": 38,
+      "text": "How do anonymized datasets fall short of their goal of being anonymous?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Anonymized datasets can be re-identified by anyone holding the hash key"
+        },
+        {
+          "key": "B",
+          "text": "Anonymized datasets aren't actually anonymous because many of the data fields can identify a user"
+        },
+        {
+          "key": "C",
+          "text": "Anonymized datasets can be traced back to the individuals by looking at their browsing history in the app"
+        },
+        {
+          "key": "D",
+          "text": "Anonymized datasets can be combined with other datasets, which can re-identify individuals"
+        }
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": 39,
+      "text": "Which of the following elements are important aspects of ethical integrity with regards to data? (Select two.)",
+      "options": [
+        {
+          "key": "A",
+          "text": "If the holders of data are trustworthy entities."
+        },
+        {
+          "key": "B",
+          "text": "Whether the data was gathered in an ethical manner."
+        },
+        {
+          "key": "C",
+          "text": "If the data is commercially viable or monetarily valuable"
+        },
+        {
+          "key": "D",
+          "text": "What type of data (audio, visual, etc.) is being collected and/or utilized."
+        }
+      ],
+      "answer": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": 40,
+      "text": "What is ambient intelligence?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Linked IOT technology that collects and stores data about a home or office environment."
+        },
+        {
+          "key": "B",
+          "text": "Linked IOT technology that conducts covert surveillance for the government on the people within its environment."
+        },
+        {
+          "key": "C",
+          "text": "Linked IOT technology that always on and acting to personalize the experience for the people within its environment."
+        },
+        {
+          "key": "D",
+          "text": "Linked IOT technology that collects and stores data about campus environment."
+        }
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": 41,
+      "text": "Which ethical framework focuses on the greatest good for the greatest number of people?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Utilitarianism"
+        },
+        {
+          "key": "B",
+          "text": "Deontology"
+        },
+        {
+          "key": "C",
+          "text": "Virtue Ethics"
+        },
+        {
+          "key": "D",
+          "text": "Ethical Relativism"
+        }
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": 42,
+      "text": "How should organizations handle ethical dilemmas with no clear solutions?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Avoid making decisions"
+        },
+        {
+          "key": "B",
+          "text": "Use systematic ethical analysis and stakeholder engagement"
+        },
+        {
+          "key": "C",
+          "text": "Choose randomly"
+        },
+        {
+          "key": "D",
+          "text": "Follow majority opinion only"
+        }
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": 43,
+      "text": "Which international standard provides guidelines for AI governance?",
+      "options": [
+        {
+          "key": "A",
+          "text": "ISO 27001"
+        },
+        {
+          "key": "B",
+          "text": "IEEE Standards"
+        },
+        {
+          "key": "C",
+          "text": "ISO/IEC 42001"
+        },
+        {
+          "key": "D",
+          "text": "HIPAA"
+        }
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": 44,
+      "text": "What percentage of frameworks include transparency?",
+      "options": [
+        {
+          "key": "A",
+          "text": "50%"
+        },
+        {
+          "key": "B",
+          "text": "75%"
+        },
+        {
+          "key": "C",
+          "text": "85%"
+        },
+        {
+          "key": "D",
+          "text": "95%"
+        }
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": 45,
+      "text": "What tools do researchers have to evaluate the fairness of existing black box models?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Change inputs, evaluate outputs"
+        },
+        {
+          "key": "B",
+          "text": "Change training data, evaluate outputs"
+        },
+        {
+          "key": "C",
+          "text": "Change inputs, evaluate training data"
+        },
+        {
+          "key": "D",
+          "text": "Evaluate inputs, evaluate data"
+        }
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": 46,
+      "text": "How does the ethical use of data influence organizational culture?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Promotes trust and accountability"
+        },
+        {
+          "key": "B",
+          "text": "Encourages rapid data monetization"
+        },
+        {
+          "key": "C",
+          "text": "Focuses on competitive advantage only"
+        },
+        {
+          "key": "D",
+          "text": "Reduces compliance costs significantly"
+        }
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": 47,
+      "text": "What is the capability caution?",
+      "options": [
+        {
+          "key": "A",
+          "text": "We need to take steps to ensure that humans capabilities are not limited by AI growth"
+        },
+        {
+          "key": "B",
+          "text": "We need to freeze AI's capabilities at the current state so that we can ensure AI systems won't take over the world"
+        },
+        {
+          "key": "C",
+          "text": "We need to remember that we don't know the full extent of what AI systems might become capable of so that we can better plan."
+        },
+        {
+          "key": "D",
+          "text": "We need to remember that we know the full extent of what AI systems might become capable of so that we can better plan."
+        }
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": 48,
+      "text": "Which factor is most important for ethical decision-making in uncertain situations?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Following precedent exactly"
+        },
+        {
+          "key": "B",
+          "text": "Applying consistent ethical principles and stakeholder consideration"
+        },
+        {
+          "key": "C",
+          "text": "Choosing the fastest solution"
+        },
+        {
+          "key": "D",
+          "text": "Minimizing costs above all else"
+        }
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": 49,
+      "text": "Dating algorithms become biased mostly through offering users",
+      "options": [
+        {
+          "key": "A",
+          "text": "collaborative filtering"
+        },
+        {
+          "key": "B",
+          "text": "access to separate data models"
+        },
+        {
+          "key": "C",
+          "text": "different ways to match with users"
+        },
+        {
+          "key": "D",
+          "text": "unlimited matches per day"
+        }
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": 50,
+      "text": "Which ethical framework emphasizes the importance of moral duties and rules when addressing ethical dilemmas?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Deontological Ethics"
+        },
+        {
+          "key": "B",
+          "text": "Ethical Relativism"
+        },
+        {
+          "key": "C",
+          "text": "Utilitarianism"
+        },
+        {
+          "key": "D",
+          "text": "Virtue Ethics"
+        }
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": 51,
+      "text": "What are the duties of an ethics board for data-driven technology organizations?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Response to rapid changes in the field, investigating the ethical implications"
+        },
+        {
+          "key": "B",
+          "text": "Develop resources to be used in ethical decision-making processes."
+        },
+        {
+          "key": "C",
+          "text": "Build a repository of institutional knowledge around ethical practices."
+        },
+        {
+          "key": "D",
+          "text": "All of the others"
+        }
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": 52,
+      "text": "Which of the following are possible causes of the limited adoption of a code of ethics within an organization? (Select two).",
+      "options": [
+        {
+          "key": "A",
+          "text": "Comprehensive coverage of areas of concerns by the code of ethics"
+        },
+        {
+          "key": "B",
+          "text": "Lack of clarity in the code of ethics"
+        },
+        {
+          "key": "C",
+          "text": "Prescriptive language used in the code of ethics"
+        },
+        {
+          "key": "D",
+          "text": "Lack of awareness of the code of ethics and where it is meant to be applied"
+        }
+      ],
+      "answer": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "id": 53,
+      "text": "Which of the following is a misuse of intellectual property (IP) when it comes to ethical accountability for an organization?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Collecting returns on investments made in research and development."
+        },
+        {
+          "key": "B",
+          "text": "Filing a patent for the IP that makes non-obvious information known to the public."
+        },
+        {
+          "key": "C",
+          "text": "Enhancing the security posture of a product or service."
+        },
+        {
+          "key": "D",
+          "text": "Using IP as a defensive mechanism to eschew transparency requirements."
+        }
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": 54,
+      "text": "What strategy can help promote an ethical organizational culture using Data Science?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Incorporating ethical guidelines into data analytics processes"
+        },
+        {
+          "key": "B",
+          "text": "Relying solely on automated systems for decision-making"
+        },
+        {
+          "key": "C",
+          "text": "Centralizing decision-making to reduce ethical risks"
+        },
+        {
+          "key": "D",
+          "text": "Prioritizing cost reduction over ethical outcomes"
+        }
+      ],
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": 55,
+      "text": "To which of the following groups would a code of ethics not be applicable?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Developers of the data-driven technology system"
+        },
+        {
+          "key": "B",
+          "text": "Designers of the data-driven technology system"
+        },
+        {
+          "key": "C",
+          "text": "Business managers of the data-driven technology system"
+        },
+        {
+          "key": "D",
+          "text": "Data subjects of the data-driven technology system"
+        }
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": 56,
+      "text": "Which of the following is a benefit of using focus groups over surveys?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They can provide more data through structured information gathering"
+        },
+        {
+          "key": "B",
+          "text": "They are a more scalable option for the collection of information."
+        },
+        {
+          "key": "C",
+          "text": "They are an easier way to collect information from a target audience."
+        },
+        {
+          "key": "D",
+          "text": "They allow for deeper engagement with the target demographic community"
+        }
+      ],
+      "answer": [
+        "D"
+      ]
+    },
+    {
+      "id": 57,
+      "text": "In organizational ethics, what is \"ethics washing\"?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Performing data audits"
+        },
+        {
+          "key": "B",
+          "text": "Superficial efforts to appear ethical without real action"
+        },
+        {
+          "key": "C",
+          "text": "Encrypting company emails"
+        },
+        {
+          "key": "D",
+          "text": "Applying for ethical certifications"
+        }
+      ],
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": 58,
+      "text": "Which of the following are reasons to design, develop, and deploy a code of ethics within an organization? (Select two).",
+      "options": [
+        {
+          "key": "A",
+          "text": "It compels employees to operate in an ethical and integral manner."
+        },
+        {
+          "key": "B",
+          "text": "It prevents regulatory scrutiny of the organization's practices"
+        },
+        {
+          "key": "C",
+          "text": "It lets external stakeholders know that you are an ethical company."
+        },
+        {
+          "key": "D",
+          "text": "It creates consistency in the ethical practices across the organization, rather than patchy implementation of the practices."
+        }
+      ],
+      "answer": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "id": 59,
+      "text": "Which of the following is an important reason to have a policy owner for internal and external ethics policies?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They can help to prevent changes from taking place in the policies over time by justifying their choices."
+        },
+        {
+          "key": "B",
+          "text": "The policy owner will write the policy, relying solely on their personal institutional knowledge"
+        },
+        {
+          "key": "C",
+          "text": "They can help to bring the right internal and external stakeholders together to help draft these ethics policies."
+        },
+        {
+          "key": "D",
+          "text": "It helps to have a single person that can be held accountable in case something goes wrong"
+        }
+      ],
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": 60,
+      "text": "Which of the following is a reason to engage in a comprehensive information gathering phase before drafting your internal and external ethics policies?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It helps to unearth best practices from peers in the industry."
+        },
+        {
+          "key": "B",
+          "text": "It provides examples of possible ethical pitfalls that the organization should avoid."
+        },
+        {
+          "key": "C",
+          "text": "It helps to collect reaffirming evidence for your own ethical beliefs"
+        },
+        {
+          "key": "D",
+          "text": "It saves you effort if you just copy the existing ethics policies from other organizations"
+        }
+      ],
+      "answer": [
+        "A"
+      ]
+    }
+  ]
+}

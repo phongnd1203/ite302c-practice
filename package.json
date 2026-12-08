@@ -1,0 +1,17 @@
+{
+  "name": "ite302c-practice",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base=./",
+    "preview": "vite preview --base=./",
+    "test": "node --test \"src/**/*.test.js\"",
+    "convert": "node scripts/md2json.mjs"
+  },
+  "devDependencies": {
+    "vite": "^8.4.1"
+  }
+}
